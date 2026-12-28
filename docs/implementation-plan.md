@@ -1,0 +1,44 @@
+# Implementation Plan
+
+This plan is incremental. Each phase is complete only after a real compile or test run, not because files exist.
+
+## Environment findings (29 Dec 2026)
+
+| Tool | Status |
+| --- | --- |
+| Workspace | Empty at start; not a Git repository |
+| Java | OpenJDK 17.0.10 (`JAVA_HOME` set) |
+| Maven | Not on PATH. User-local Maven 3.9.11 downloaded to `%USERPROFILE%\.local\apache-maven`. Project uses Maven Wrapper. |
+| Git | 2.54.0 |
+| Node.js | v24.10.0 (not required for the Spring Boot app) |
+| MySQL | Not installed |
+| MongoDB | Not installed |
+| Docker | Not installed |
+
+## Phases
+
+1. Inspect environment and plan — done
+2. Spring Boot structure and Maven configuration — compile and smoke test succeeded; app start blocked by missing MySQL
+3. Entities, repositories, `schema.sql`, `seed.sql`
+4. Services, DTOs, controllers, JWT security
+5. Thymeleaf portals and dashboards
+6. Stored procedures and reports
+7. Docker and GitHub Actions (configs only until Docker is installed)
+8. Documentation and automated tests
+9. Code review against the 26 assignment questions
+
+## Manual actions required from you
+
+1. Confirm Coursera academic-integrity rules for AI assistance before submitting.
+2. Install MySQL 8.x (or approve Docker Desktop later).
+3. Install MongoDB 8.x (or approve Docker Desktop later).
+4. Create a GitHub repository and push when you want public file links.
+5. Capture screenshots, `SHOW TABLES`, seed rows, stored-procedure output, and cURL output yourself after the app runs. Those artifacts will not be fabricated.
+6. Copy `.env.example` to `.env` and set local secrets. Do not paste real passwords or tokens into chat.
+
+## What cannot be tested yet
+
+- Application startup against MySQL/MongoDB
+- Login, booking, prescriptions, reports
+- Docker image build
+- GitHub Actions on GitHub
