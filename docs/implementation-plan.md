@@ -23,10 +23,8 @@ This plan is incremental. Each phase is complete only after a real compile or te
 3. Entities, repositories, `schema.sql`, `seed.sql` — compile and H2 repository tests succeeded; MySQL/MongoDB not executed
 4. Services, DTOs, controllers, JWT security — compile and H2 API tests succeeded; MySQL/MongoDB not executed
 5. Thymeleaf portals and dashboards — compile, H2 API tests, and MockMvc page rendering succeeded; browser walkthrough and MySQL/MongoDB not executed
-6. Stored procedures and reports
-7. Docker and GitHub Actions (configs only until Docker is installed)
-8. Documentation and automated tests
-9. Code review against the 26 assignment questions
+6. Docker and GitHub Actions — configs written; Docker is not installed, so containers were not started
+7. Remaining documentation, stored-procedure evidence, and assignment review
 
 ## Manual actions required from you
 
@@ -44,5 +42,5 @@ This plan is incremental. Each phase is complete only after a real compile or te
 - Browser walkthrough of the Thymeleaf portals against a live MySQL deployment
 - Login, booking, and prescriptions against a live MySQL/MongoDB deployment
 - Reports
-- Docker image build
+- Docker image build and Compose startup
 - GitHub Actions on GitHub

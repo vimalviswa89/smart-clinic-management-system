@@ -6,7 +6,7 @@ The numbered items below follow the evidence list you provided. Map them to the 
 
 | # | Requirement | Project location | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | Public GitHub links to source files | https://github.com/vimalviswa89/smart-clinic-management-system | implemented | Repo is public; Phase 5 files are local until a later commit/push |
+| 1 | Public GitHub links to source files | https://github.com/vimalviswa89/smart-clinic-management-system | implemented | Repo is public; Phase 6 files are local until a later commit/push |
 | 2 | User stories | `docs/user-stories.md` | planned | File + your review |
 | 3 | MySQL database schema | `database/schema.sql` | implemented | SQL file written; `SHOW TABLES` not run because MySQL is not installed |
 | 4 | `Doctor.java` | `src/main/java/com/smartclinic/entity/Doctor.java` | implemented | Source present; GitHub file link available after push |
@@ -17,8 +17,8 @@ The numbered items below follow the evidence list you provided. Map them to the 
 | 9 | `PatientRepository.java` | `src/main/java/com/smartclinic/repository/PatientRepository.java` | implemented | H2 repository tests passed |
 | 10 | `TokenService.java` | `src/main/java/com/smartclinic/security/TokenService.java` | implemented | Token generation/validation unit tests passed |
 | 11 | `DoctorService.java` | `src/main/java/com/smartclinic/service/DoctorService.java` | implemented | Admin create-doctor API test passed |
-| 12 | Dockerfile | `Dockerfile` | planned | File; build only after Docker install |
-| 13 | GitHub Actions workflow | `.github/workflows/backend-ci.yml` | planned | File + Actions run after push |
+| 12 | Dockerfile | `Dockerfile` | implemented | File written; image build not run because Docker is not installed |
+| 13 | GitHub Actions workflow | `.github/workflows/ci.yml` | implemented | Workflow written; no GitHub Actions run has been observed from this workspace |
 | 14 | Admin login screenshot | Running UI | implemented | Login page and admin portal exist; screenshot still needed after MySQL is available |
 | 15 | Doctor login screenshot | Running UI | implemented | Login page and doctor portal exist; screenshot still needed after MySQL is available |
 | 16 | Patient login screenshot | Running UI | implemented | Login page and patient portal exist; screenshot still needed after MySQL is available |
@@ -104,3 +104,23 @@ The numbered items below follow the evidence list you provided. Map them to the 
 | H2 JPA mapping | Hibernate created the entity tables during `@DataJpaTest` |
 | MySQL scripts | Written and reviewed for table/column consistency; not executed |
 | MongoDB | `AuditLog` compiled; no MongoDB connection was attempted |
+
+## Phase 6 requirements
+
+| Requirement | Status | Notes |
+| --- | --- | --- |
+| Dockerfile | implemented | Multi-stage Java 17 build; exposes 8080; config via environment variables |
+| Docker Compose | implemented | App, MySQL 8, MongoDB, volumes, env vars, MySQL health check |
+| `.env.example` | implemented | Placeholders only; Compose reads `.env` |
+| GitHub Actions CI | implemented | `.github/workflows/ci.yml` runs tests, packages the JAR, and builds the image |
+| Docker image/container validation | planned | Docker is not installed on this machine |
+| GitHub Actions run | planned | Workflow has not been pushed or observed on GitHub |
+
+## Phase 6 verification
+
+| Check | Result |
+| --- | --- |
+| Maven test | `.\mvnw.cmd test` → `Tests run: 41, Failures: 0, Errors: 0, Skipped: 0` |
+| Maven package | `.\mvnw.cmd package` → `BUILD SUCCESS`; JAR `target/smart-clinic-0.0.1-SNAPSHOT.jar` |
+| Docker | Not installed; Dockerfile and Compose were inspected only |
+| GitHub Actions | Not run |
