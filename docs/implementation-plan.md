@@ -21,7 +21,7 @@ This plan is incremental. Each phase is complete only after a real compile or te
 1. Inspect environment and plan — done
 2. Spring Boot structure and Maven configuration — compile and smoke test succeeded
 3. Entities, repositories, `schema.sql`, `seed.sql` — compile and H2 repository tests succeeded; MySQL/MongoDB not executed
-4. Services, DTOs, controllers, JWT security
+4. Services, DTOs, controllers, JWT security — compile and H2 API tests succeeded; MySQL/MongoDB not executed
 5. Thymeleaf portals and dashboards
 6. Stored procedures and reports
 7. Docker and GitHub Actions (configs only until Docker is installed)
@@ -41,6 +41,7 @@ This plan is incremental. Each phase is complete only after a real compile or te
 
 - Application startup against MySQL/MongoDB
 - Executing `schema.sql`, `seed.sql`, and stored procedures on MySQL
-- Login, booking, prescriptions, reports
+- Login, booking, and prescriptions against a live MySQL/MongoDB deployment
+- Reports
 - Docker image build
 - GitHub Actions on GitHub

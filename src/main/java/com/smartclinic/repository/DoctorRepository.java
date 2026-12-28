@@ -13,6 +13,8 @@ public interface DoctorRepository extends JpaRepository<Doctor, Long> {
 
     Optional<Doctor> findByEmail(String email);
 
+    Optional<Doctor> findByUser_Id(Long userId);
+
     List<Doctor> findByActiveTrue();
 
     List<Doctor> findByNameContainingIgnoreCase(String name);

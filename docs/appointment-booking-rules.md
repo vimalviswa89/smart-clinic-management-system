@@ -1,6 +1,6 @@
 # Appointment Booking Rules
 
-These rules are Phase 3 design constraints for later booking services. MySQL and MongoDB have not been executed in this environment.
+These rules are enforced by the Phase 4 booking service. MySQL and MongoDB have not been executed in this environment.
 
 ## Future-date validation
 
@@ -31,15 +31,15 @@ H2 `@DataJpaTest` uses Hibernate `create-drop` and does **not** create `active_s
 
 ## Concurrent booking
 
-Phase 4 `AppointmentService` should:
+Phase 4 `AppointmentService` now:
 
-1. Run booking in a transaction.
-2. Recheck overlap inside that transaction.
-3. Insert the appointment.
-4. Treat a MySQL duplicate-key error on `uk_active_doctor_appointment_slot` as a conflict.
+1. Runs booking in a transaction.
+2. Rechecks overlap inside that transaction.
+3. Inserts the appointment.
+4. Treats a duplicate-key error as a conflict.
 
-Optional later hardening: `SELECT ... FOR UPDATE` on the doctor row. That lock has not been added or tested here.
+H2 API tests cover overlap, back-to-back booking, and cancelled-slot reuse. The MySQL generated unique key has not been executed in this environment.
 
 ## Prescription consistency
 
-Phase 4 must reject a prescription whose doctor or patient does not match the linked appointment. No extra cascades were added in Phase 3.
+Phase 4 `PrescriptionService` rejects a prescription whose doctor or patient does not match the linked appointment. No extra cascades were added in Phase 3.

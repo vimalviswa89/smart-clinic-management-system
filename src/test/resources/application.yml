@@ -14,3 +14,8 @@ spring:
       - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
       - org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration
       - org.springframework.boot.autoconfigure.data.mongo.MongoRepositoriesAutoConfiguration
+
+app:
+  jwt:
+    secret: test-jwt-secret-key-that-is-at-least-32-chars
+    expiration-ms: 86400000
