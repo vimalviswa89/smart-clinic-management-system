@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Admin dashboard')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('admin')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments/shell :: topbar}"></header>
+        <section class="content">
+            <div class="page-head">
+                <div>
+                    <h1>Admin dashboard</h1>
+                    <p class="muted">Clinic activity at a glance.</p>
+                </div>
+                <a class="btn" href="/admin/doctors/new">Add doctor</a>
+            </div>
+            <div class="stats">
+                <article class="stat-card"><span>Doctors</span><strong id="stat-doctors">0</strong></article>
+                <article class="stat-card"><span>Patients</span><strong id="stat-patients">0</strong></article>
+                <article class="stat-card"><span>Appointments</span><strong id="stat-appointments">0</strong></article>
+                <article class="stat-card"><span>Scheduled</span><strong id="stat-scheduled">0</strong></article>
+            </div>
+            <div class="panel">
+                <h2>Recent appointments</h2>
+                <table>
+                    <thead><tr><th>When</th><th>Doctor</th><th>Patient</th><th>Status</th></tr></thead>
+                    <tbody id="recent-appointments"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/admin.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => loadAdminDashboard());</script>
+</body>
+</html>

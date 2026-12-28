@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashSet;
+import java.util.List;
 
 @Service
 public class PatientService {
@@ -23,6 +24,15 @@ public class PatientService {
     public PatientService(PatientRepository patientRepository, CurrentUserService currentUserService) {
         this.patientRepository = patientRepository;
         this.currentUserService = currentUserService;
+    }
+
+    @Transactional(readOnly = true)
+    public List<PatientResponse> listAll() {
+        User current = currentUserService.requireCurrentUser();
+        if (current.getRole() != Role.ADMIN) {
+            throw new ForbiddenException("Only admins can list patients");
+        }
+        return patientRepository.findAll().stream().map(this::toResponse).toList();
     }
 
     @Transactional(readOnly = true)

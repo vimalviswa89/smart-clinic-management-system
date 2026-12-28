@@ -3,6 +3,7 @@ package com.smartclinic.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.smartclinic.dto.ApiErrorResponse;
 import com.smartclinic.security.JwtAuthenticationFilter;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -38,15 +39,37 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/css/**", "/js/**", "/api/auth/register", "/api/auth/login").permitAll()
+                        .requestMatchers(
+                                "/",
+                                "/login",
+                                "/register",
+                                "/css/**",
+                                "/js/**",
+                                "/images/**",
+                                "/api/auth/register",
+                                "/api/auth/login"
+                        ).permitAll()
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/doctor/**").hasRole("DOCTOR")
+                        .requestMatchers("/patient/**").hasRole("PATIENT")
                         .requestMatchers(HttpMethod.GET, "/api/doctors", "/api/doctors/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint((request, response, authException) ->
-                                writeError(response, HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized", "Authentication is required"))
-                        .accessDeniedHandler((request, response, accessDeniedException) ->
-                                writeError(response, HttpServletResponse.SC_FORBIDDEN, "Forbidden", "Access is denied"))
+                        .authenticationEntryPoint((request, response, authException) -> {
+                            if (isApiRequest(request)) {
+                                writeError(response, HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized", "Authentication is required");
+                            } else {
+                                response.sendRedirect("/login");
+                            }
+                        })
+                        .accessDeniedHandler((request, response, accessDeniedException) -> {
+                            if (isApiRequest(request)) {
+                                writeError(response, HttpServletResponse.SC_FORBIDDEN, "Forbidden", "Access is denied");
+                            } else {
+                                response.sendRedirect("/login?denied=true");
+                            }
+                        })
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
@@ -60,6 +83,10 @@ public class SecurityConfig {
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
         return configuration.getAuthenticationManager();
+    }
+
+    private boolean isApiRequest(HttpServletRequest request) {
+        return request.getRequestURI().startsWith("/api/");
     }
 
     private void writeError(HttpServletResponse response, int status, String error, String message) throws java.io.IOException {

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Patient record')}"></head>
+<body th:attr="data-patient-id=${patientId}">
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('doctor')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments/shell :: topbar}"></header>
+        <section class="content">
+            <div class="page-head">
+                <div>
+                    <h1>Patient information</h1>
+                    <p class="muted">Record details for the selected patient.</p>
+                </div>
+            </div>
+            <div class="panel" id="patient-card"></div>
+        </section>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/doctor.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => loadDoctorPatient());</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Doctor details')}"></head>
+<body th:attr="data-doctor-id=${doctorId}">
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('patient')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments/shell :: topbar}"></header>
+        <section class="content">
+            <div class="page-head">
+                <div>
+                    <h1 id="doctor-name">Doctor details</h1>
+                    <p class="muted" id="doctor-meta"></p>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="panel">
+                    <h2>Availability</h2>
+                    <p class="muted">Choose a date to see open slots.</p>
+                    <label>Date <input type="date" id="booking-date"></label>
+                    <div class="slot-list" id="slot-list"></div>
+                    <div id="availability-windows" class="muted"></div>
+                </div>
+                <div class="panel">
+                    <h2>Book appointment</h2>
+                    <form id="booking-form">
+                        <label>Selected time <input id="appointmentTime" name="appointmentTime" readonly required></label>
+                        <label>Reason <textarea name="reason" placeholder="Reason for visit"></textarea></label>
+                        <button class="btn" type="submit">Confirm booking</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/patient.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => loadDoctorDetail());</script>
+</body>
+</html>

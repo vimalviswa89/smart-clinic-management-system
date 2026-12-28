@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Prescriptions')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('doctor')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments/shell :: topbar}"></header>
+        <section class="content">
+            <div class="page-head">
+                <div>
+                    <h1>Prescriptions</h1>
+                    <p class="muted">Create a prescription for one of your appointments.</p>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="panel">
+                    <h2>New prescription</h2>
+                    <form id="prescription-form">
+                        <label>Appointment
+                            <select name="appointmentId" id="appointmentId" required></select>
+                        </label>
+                        <label>Medication <input name="medication" required></label>
+                        <label>Dosage <input name="dosage" required></label>
+                        <label>Instructions <textarea name="instructions" required></textarea></label>
+                        <button class="btn" type="submit">Save prescription</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <h2>Existing prescriptions</h2>
+                    <table>
+                        <thead><tr><th>Medication</th><th>Dosage</th><th>Appointment</th></tr></thead>
+                        <tbody id="prescription-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/doctor.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => loadDoctorPrescriptions());</script>
+</body>
+</html>

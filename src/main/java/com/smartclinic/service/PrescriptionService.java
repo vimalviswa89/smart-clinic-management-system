@@ -84,6 +84,28 @@ public class PrescriptionService {
     }
 
     @Transactional(readOnly = true)
+    public List<PrescriptionResponse> listForCurrentUser() {
+        User current = currentUserService.requireCurrentUser();
+        if (current.getRole() == Role.ADMIN) {
+            return prescriptionRepository.findAll().stream().map(this::toResponse).toList();
+        }
+        if (current.getRole() == Role.DOCTOR) {
+            Doctor doctor = doctorRepository.findByUser_Id(current.getId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Doctor profile not found"));
+            return prescriptionRepository.findByDoctorIdOrderByCreatedAtDesc(doctor.getId())
+                    .stream()
+                    .map(this::toResponse)
+                    .toList();
+        }
+        Patient patient = patientRepository.findByUser_Id(current.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("Patient profile not found"));
+        return prescriptionRepository.findByPatientIdOrderByCreatedAtDesc(patient.getId())
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
     public PrescriptionResponse getById(Long id) {
         Prescription prescription = prescriptionRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Prescription not found"));

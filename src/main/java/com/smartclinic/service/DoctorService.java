@@ -31,19 +31,22 @@ public class DoctorService {
     private final SpecialityRepository specialityRepository;
     private final DoctorAvailabilityRepository availabilityRepository;
     private final PasswordEncoder passwordEncoder;
+    private final CurrentUserService currentUserService;
 
     public DoctorService(
             DoctorRepository doctorRepository,
             UserRepository userRepository,
             SpecialityRepository specialityRepository,
             DoctorAvailabilityRepository availabilityRepository,
-            PasswordEncoder passwordEncoder
+            PasswordEncoder passwordEncoder,
+            CurrentUserService currentUserService
     ) {
         this.doctorRepository = doctorRepository;
         this.userRepository = userRepository;
         this.specialityRepository = specialityRepository;
         this.availabilityRepository = availabilityRepository;
         this.passwordEncoder = passwordEncoder;
+        this.currentUserService = currentUserService;
     }
 
     @Transactional(readOnly = true)
@@ -57,6 +60,8 @@ public class DoctorService {
             doctors = doctorRepository.findBySpeciality_NameIgnoreCaseAndActiveTrue(speciality);
         } else if (name != null && !name.isBlank()) {
             doctors = doctorRepository.findByNameContainingIgnoreCase(name);
+        } else if (currentUserService.requireCurrentUser().getRole() == Role.ADMIN) {
+            doctors = doctorRepository.findAll();
         } else {
             doctors = doctorRepository.findByActiveTrue();
         }

@@ -3,12 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Smart Clinic</title>
+    <title>Smart Clinic Management System</title>
+    <link rel="stylesheet" th:href="@{/css/clinic.css}">
 </head>
-<body>
-    <main>
-        <h1>Smart Clinic Management System</h1>
-        <p>Phase 2 scaffold is in place. Role selection and portals will be added in later phases.</p>
-    </main>
+<body class="landing">
+<div class="landing-wrap">
+    <div class="brand">
+        <div class="brand-mark">+</div>
+        <div>Smart Clinic</div>
+    </div>
+    <section class="hero">
+        <div>
+            <h1>Care coordination for admins, doctors, and patients.</h1>
+            <p>Book visits, manage clinic schedules, and keep prescriptions in one calm workspace built for a neighbourhood clinic.</p>
+            <div class="actions">
+                <a class="btn" href="/login">Login</a>
+                <a class="btn secondary" href="/register">Patient registration</a>
+            </div>
+        </div>
+        <div class="hero-card">
+            <h2>Three portals, one clinic</h2>
+            <ul class="role-list">
+                <li><strong>Admin</strong> manages doctors, patients, and appointment status.</li>
+                <li><strong>Doctor</strong> reviews assigned visits and writes prescriptions.</li>
+                <li><strong>Patient</strong> finds specialists, books slots, and tracks care.</li>
+            </ul>
+        </div>
+    </section>
+</div>
 </body>
 </html>

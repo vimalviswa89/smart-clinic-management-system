@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Doctor form')}"></head>
+<body th:attr="data-doctor-id=${doctorId}">
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('admin')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments/shell :: topbar}"></header>
+        <section class="content">
+            <div class="page-head">
+                <div>
+                    <h1 id="form-title">Add doctor</h1>
+                    <p class="muted">Password is required for a new doctor and optional when editing.</p>
+                </div>
+            </div>
+            <div class="panel">
+                <form id="doctor-form">
+                    <label>Name <input name="name" required></label>
+                    <label>Email <input type="email" name="email" required></label>
+                    <label>Phone <input name="phone" required></label>
+                    <label>Password <input type="password" name="password" minlength="8"></label>
+                    <label>Speciality <select name="specialityId" id="specialityId" required></select></label>
+                    <label>Availability times
+                        <input name="availabilityTimes" placeholder="09:00, 09:30, 10:00">
+                    </label>
+                    <label>Active
+                        <select name="active">
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                    </label>
+                    <button class="btn" type="submit">Save doctor</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/admin.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => loadDoctorForm());</script>
+</body>
+</html>

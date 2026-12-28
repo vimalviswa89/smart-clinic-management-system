@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('My appointments')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('patient')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments/shell :: topbar}"></header>
+        <section class="content">
+            <div class="page-head">
+                <div>
+                    <h1>My appointments</h1>
+                    <p class="muted">Review upcoming visits or cancel a scheduled appointment.</p>
+                </div>
+            </div>
+            <div class="panel">
+                <table>
+                    <thead><tr><th>When</th><th>Doctor</th><th>Reason</th><th>Status</th><th></th></tr></thead>
+                    <tbody id="appointment-table"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/patient.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => loadPatientAppointments());</script>
+</body>
+</html>

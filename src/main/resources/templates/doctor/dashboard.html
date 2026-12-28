@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Doctor dashboard')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('doctor')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments/shell :: topbar}"></header>
+        <section class="content">
+            <div class="page-head">
+                <div>
+                    <h1>Doctor dashboard</h1>
+                    <p class="muted">Your assigned visits and follow-up work.</p>
+                </div>
+            </div>
+            <div class="stats">
+                <article class="stat-card"><span>Assigned appointments</span><strong id="stat-total">0</strong></article>
+                <article class="stat-card"><span>Scheduled</span><strong id="stat-scheduled">0</strong></article>
+                <article class="stat-card"><span>Completed</span><strong id="stat-completed">0</strong></article>
+                <article class="stat-card"><span>Prescriptions</span><strong id="stat-prescriptions">0</strong></article>
+            </div>
+            <div class="panel">
+                <h2>Upcoming appointments</h2>
+                <table>
+                    <thead><tr><th>When</th><th>Patient</th><th>Status</th><th></th></tr></thead>
+                    <tbody id="upcoming-table"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/doctor.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => loadDoctorDashboard());</script>
+</body>
+</html>

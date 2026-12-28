@@ -30,6 +30,11 @@ public class PrescriptionController {
         return ResponseEntity.status(HttpStatus.CREATED).body(prescriptionService.create(request));
     }
 
+    @GetMapping
+    public ResponseEntity<List<PrescriptionResponse>> list() {
+        return ResponseEntity.ok(prescriptionService.listForCurrentUser());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<PrescriptionResponse> getById(@PathVariable Long id) {
         return ResponseEntity.ok(prescriptionService.getById(id));

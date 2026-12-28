@@ -26,6 +26,7 @@ Error responses use this JSON shape:
 | --- | --- | --- | --- |
 | POST | `/api/auth/register` | Public | 201 |
 | POST | `/api/auth/login` | Public | 200 |
+| GET | `/api/auth/me` | Authenticated | 200 |
 
 Register body:
 
@@ -52,6 +53,8 @@ Login body:
 }
 ```
 
+`GET /api/auth/me` returns `userId`, `email`, `role`, `name`, and `profileId`.
+
 Successful auth response:
 
 ```json
@@ -77,7 +80,9 @@ Invalid credentials return 401. Password hashes are never returned.
 | POST | `/api/doctors` | `ADMIN` | 201 |
 | PUT | `/api/doctors/{id}` | `ADMIN` | 200 |
 
-Optional list filters: `name`, `speciality`, `availableDate`.
+Optional list filters: `name`, `speciality`, `availableDate`. Admins listing doctors without filters receive active and inactive records.
+
+`GET /api/specialities` returns `{ id, name, description }` for doctor forms and patient search.
 
 Admin create/update body:
 
@@ -99,6 +104,7 @@ Admin create/update body:
 
 | Method | Path | Auth | Success |
 | --- | --- | --- | --- |
+| GET | `/api/patients` | `ADMIN` | 200 |
 | GET | `/api/patients/{id}` | Owner, doctor, or admin | 200 |
 | PUT | `/api/patients/{id}` | Owner or admin | 200 |
 
@@ -166,6 +172,7 @@ Only `SCHEDULED` appointments can change status or be cancelled. Patients cannot
 | Method | Path | Auth | Success |
 | --- | --- | --- | --- |
 | POST | `/api/prescriptions` | Assigned doctor or admin | 201 |
+| GET | `/api/prescriptions` | Authenticated; scoped to the caller | 200 |
 | GET | `/api/prescriptions/{id}` | Linked patient, assigned doctor, or admin | 200 |
 | GET | `/api/prescriptions/appointment/{appointmentId}` | Linked patient, assigned doctor, or admin | 200 |
 

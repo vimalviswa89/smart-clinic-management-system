@@ -4,18 +4,15 @@ Capstone project for a role-based clinic application with Admin, Doctor, and Pat
 
 Repository: https://github.com/vimalviswa89/smart-clinic-management-system
 
-This repository is being built in phases. Phase 4 adds JWT authentication, REST APIs, service-layer booking rules, centralized error handling, and optional MongoDB audit logging. Thymeleaf portals, Docker, and CI are not implemented yet.
+Phase 5 adds the Thymeleaf frontend for login, registration, and the three role portals. Docker and CI are not implemented yet.
 
 ## Current status
 
 - Java 17, Spring Boot 3.5.16, Maven Wrapper
-- Package structure under `com.smartclinic`
-- JPA entities, repositories, and MySQL scripts from Phase 3
-- JWT login, BCrypt password hashing, and role-based API authorization
-- REST endpoints for authentication, doctors, patients, appointments, and prescriptions
-- Placeholder home page at `/`
+- JWT authentication and REST APIs from Phase 4
+- Thymeleaf pages, CSS, and vanilla JavaScript for Admin, Doctor, and Patient portals
 - MySQL is required to start the application; MongoDB is required only for persisted audit logs
-- MySQL and MongoDB are not installed on the current machine, so live database integration has not been verified
+- MySQL and MongoDB are not installed on the current machine, so live database integration and browser walkthroughs have not been verified
 
 ## Prerequisites
 
@@ -50,34 +47,28 @@ $env:MONGODB_URI = "mongodb://localhost:27017/smart_clinic"
 
 ## Authentication flow
 
-1. A patient registers with `POST /api/auth/register`. The API always creates a `PATIENT` account and rejects `ADMIN` or `DOCTOR` self-registration.
-2. The user logs in with `POST /api/auth/login`.
-3. The API returns a JWT. Send it on later requests as `Authorization: Bearer <token>`.
-4. Passwords are stored only as BCrypt hashes. Auth responses never include the hash.
-5. Protected endpoints require a valid token. Role and ownership checks then decide whether the caller may read or change the requested record.
+1. Open `/login` or `/register`.
+2. The page calls `POST /api/auth/login` or `POST /api/auth/register`.
+3. The JWT is stored in `sessionStorage` and in a `clinic_token` cookie so page navigations can be authorized.
+4. Protected API calls send `Authorization: Bearer <token>`.
+5. After login, users are redirected to `/admin/dashboard`, `/doctor/dashboard`, or `/patient/dashboard`.
+6. Logout clears the token and returns to `/login`. Expired or invalid tokens do the same.
 
-Supported roles: `ADMIN`, `DOCTOR`, `PATIENT`.
+Supported roles: `ADMIN`, `DOCTOR`, `PATIENT`. Patient self-registration cannot create an admin or doctor account.
 
-Example login request:
+Demo accounts from `database/seed.sql` use the password `Password123!`:
 
-```json
-{
-  "email": "meera.kapoor@smartclinic.local",
-  "password": "Password123!"
-}
-```
+- Admin: `admin@smartclinic.local`
+- Doctor: `ananya.rao@smartclinic.local`
+- Patient: `meera.kapoor@smartclinic.local`
 
-Example appointment booking request:
+## Portals
 
-```json
-{
-  "doctorId": 1,
-  "appointmentTime": "2026-07-01T09:00:00",
-  "reason": "Follow-up consultation"
-}
-```
+- Admin: dashboard, doctors, add/edit doctor, patients, appointments, status updates
+- Doctor: dashboard, assigned appointments, patient details, status updates, prescriptions
+- Patient: dashboard, doctor search, doctor details and availability, booking, appointments, cancellation, prescriptions, profile
 
-`appointmentTime` must be in the future. Appointments last 30 minutes. Back-to-back bookings are allowed; overlapping active bookings are rejected. Cancelled appointments free the slot.
+Page routes are protected by role. API authorization from Phase 4 still applies.
 
 ## API endpoints
 
@@ -86,28 +77,14 @@ Public:
 - `POST /api/auth/register`
 - `POST /api/auth/login`
 
-Authenticated:
+Authenticated additions used by the UI:
 
-- `GET /api/doctors`
-- `GET /api/doctors/{id}`
-- `GET /api/doctors/speciality/{specialityId}`
-- `GET /api/doctors/{id}/availability`
-- `POST /api/doctors` (`ADMIN`)
-- `PUT /api/doctors/{id}` (`ADMIN`)
-- `GET /api/patients/{id}`
-- `PUT /api/patients/{id}`
-- `POST /api/appointments`
-- `GET /api/appointments`
-- `GET /api/appointments/{id}`
-- `GET /api/appointments/patient/{patientId}`
-- `GET /api/appointments/doctor/{doctorId}`
-- `PUT /api/appointments/{id}/status`
-- `PUT /api/appointments/{id}/cancel`
-- `POST /api/prescriptions`
-- `GET /api/prescriptions/{id}`
-- `GET /api/prescriptions/appointment/{appointmentId}`
+- `GET /api/auth/me`
+- `GET /api/patients` (`ADMIN`)
+- `GET /api/specialities`
+- `GET /api/prescriptions`
 
-A fuller endpoint reference is in `docs/api-endpoints.md`.
+The full Phase 4 list remains in `docs/api-endpoints.md`.
 
 ## Database setup
 
@@ -119,9 +96,9 @@ SOURCE database/seed.sql;
 SOURCE database/stored-procedures.sql;
 ```
 
-`seed.sql` inserts exactly five patients. Local demo accounts use the password `Password123!`, stored only as a BCrypt hash.
+`seed.sql` inserts exactly five patients.
 
-MongoDB is used for `audit_logs`. If MongoDB is not running, registration, login, booking, and prescriptions still proceed, and the application logs that the audit event was not persisted. Audit persistence has not been verified in this environment.
+MongoDB is used for `audit_logs`. If MongoDB is not running, registration, login, booking, and prescriptions still proceed, and the application logs that the audit event was not persisted.
 
 ## Build and test
 
@@ -129,7 +106,7 @@ MongoDB is used for `audit_logs`. If MongoDB is not running, registration, login
 .\mvnw.cmd clean verify
 ```
 
-Repository and API tests use in-memory H2. They do not prove that MySQL or MongoDB is reachable.
+Repository, API, and page tests use in-memory H2. They do not prove that MySQL or MongoDB is reachable, and they are not a substitute for a browser walkthrough.
 
 ## Run
 

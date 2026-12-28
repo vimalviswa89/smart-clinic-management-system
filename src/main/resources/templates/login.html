@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login · Smart Clinic</title>
+    <link rel="stylesheet" th:href="@{/css/clinic.css}">
+</head>
+<body class="auth-page">
+<div class="auth-wrap">
+    <div class="auth-card">
+        <div class="brand">
+            <div class="brand-mark">+</div>
+            <div>Smart Clinic</div>
+        </div>
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to open your clinic dashboard.</p>
+        <form id="login-form">
+            <label>Email
+                <input type="email" name="email" required autocomplete="username">
+            </label>
+            <label>Password
+                <input type="password" name="password" required autocomplete="current-password">
+            </label>
+            <button class="btn" type="submit">Login</button>
+        </form>
+        <p class="muted">New patient? <a href="/register">Create an account</a></p>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/api.js"></script>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("denied") === "true") {
+        showToast("Please sign in with an account that can open that page.", "error");
+    }
+    if (getToken() && sessionStorage.getItem("clinic_role")) {
+        window.location.href = dashboardPath(sessionStorage.getItem("clinic_role"));
+    }
+    document.getElementById("login-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.target);
+        try {
+            const auth = await api("/api/auth/login", {
+                method: "POST",
+                body: JSON.stringify({
+                    email: form.get("email"),
+                    password: form.get("password")
+                })
+            });
+            saveSession(auth);
+            window.location.href = dashboardPath(auth.role);
+        } catch (error) {
+            showToast(error.message, "error");
+        }
+    });
+</script>
+</body>
+</html>

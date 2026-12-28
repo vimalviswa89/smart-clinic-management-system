@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('My profile')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('patient')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments/shell :: topbar}"></header>
+        <section class="content">
+            <div class="page-head">
+                <div>
+                    <h1>My profile</h1>
+                    <p class="muted">Update your contact details.</p>
+                </div>
+            </div>
+            <div class="panel">
+                <form id="profile-form">
+                    <label>Name <input name="name" required></label>
+                    <label>Phone <input name="phone" required></label>
+                    <label>Date of birth <input type="date" name="dateOfBirth"></label>
+                    <label>Gender <input name="gender"></label>
+                    <label>Address <input name="address"></label>
+                    <label>Allergies <input name="allergies" placeholder="Penicillin, Dust"></label>
+                    <button class="btn" type="submit">Save profile</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/patient.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => loadPatientProfile());</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · Smart Clinic'">Smart Clinic</title>
+    <link rel="stylesheet" th:href="@{/css/clinic.css}">
+</head>
+<body>
+<aside class="sidebar" th:fragment="sidebar(portal)">
+    <div class="brand">
+        <div class="brand-mark">+</div>
+        <div>Smart Clinic</div>
+    </div>
+    <nav th:if="${portal == 'admin'}">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/doctors">Doctors</a>
+        <a href="/admin/patients">Patients</a>
+        <a href="/admin/appointments">Appointments</a>
+    </nav>
+    <nav th:if="${portal == 'doctor'}">
+        <a href="/doctor/dashboard">Dashboard</a>
+        <a href="/doctor/appointments">Appointments</a>
+        <a href="/doctor/prescriptions">Prescriptions</a>
+    </nav>
+    <nav th:if="${portal == 'patient'}">
+        <a href="/patient/dashboard">Dashboard</a>
+        <a href="/patient/doctors">Find doctors</a>
+        <a href="/patient/appointments">My appointments</a>
+        <a href="/patient/prescriptions">Prescriptions</a>
+        <a href="/patient/profile">Profile</a>
+    </nav>
+</aside>
+<header class="topbar" th:fragment="topbar">
+    <button class="btn secondary menu-btn" id="menu-btn" type="button">Menu</button>
+    <div class="user-chip">
+        <div class="avatar" id="user-avatar">U</div>
+        <div>
+            <strong id="user-name">Loading...</strong>
+            <div class="muted" id="user-role"></div>
+        </div>
+        <button class="btn secondary" id="logout-btn" type="button">Logout</button>
+    </div>
+</header>
+</body>
+</html>

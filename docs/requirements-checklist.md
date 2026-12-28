@@ -6,7 +6,7 @@ The numbered items below follow the evidence list you provided. Map them to the 
 
 | # | Requirement | Project location | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | Public GitHub links to source files | https://github.com/vimalviswa89/smart-clinic-management-system | implemented | Repo is public; Phase 4 files are local until a later commit/push |
+| 1 | Public GitHub links to source files | https://github.com/vimalviswa89/smart-clinic-management-system | implemented | Repo is public; Phase 5 files are local until a later commit/push |
 | 2 | User stories | `docs/user-stories.md` | planned | File + your review |
 | 3 | MySQL database schema | `database/schema.sql` | implemented | SQL file written; `SHOW TABLES` not run because MySQL is not installed |
 | 4 | `Doctor.java` | `src/main/java/com/smartclinic/entity/Doctor.java` | implemented | Source present; GitHub file link available after push |
@@ -19,12 +19,12 @@ The numbered items below follow the evidence list you provided. Map them to the 
 | 11 | `DoctorService.java` | `src/main/java/com/smartclinic/service/DoctorService.java` | implemented | Admin create-doctor API test passed |
 | 12 | Dockerfile | `Dockerfile` | planned | File; build only after Docker install |
 | 13 | GitHub Actions workflow | `.github/workflows/backend-ci.yml` | planned | File + Actions run after push |
-| 14 | Admin login screenshot | Running UI | planned | Your screenshot |
-| 15 | Doctor login screenshot | Running UI | planned | Your screenshot |
-| 16 | Patient login screenshot | Running UI | planned | Your screenshot |
-| 17 | Admin adding a doctor screenshot | Running UI | planned | Your screenshot |
-| 18 | Patient searching for a doctor screenshot | Running UI | planned | Your screenshot |
-| 19 | Doctor viewing appointments screenshot | Running UI | planned | Your screenshot |
+| 14 | Admin login screenshot | Running UI | implemented | Login page and admin portal exist; screenshot still needed after MySQL is available |
+| 15 | Doctor login screenshot | Running UI | implemented | Login page and doctor portal exist; screenshot still needed after MySQL is available |
+| 16 | Patient login screenshot | Running UI | implemented | Login page and patient portal exist; screenshot still needed after MySQL is available |
+| 17 | Admin adding a doctor screenshot | Running UI | implemented | Admin doctor form exists; screenshot still needed after MySQL is available |
+| 18 | Patient searching for a doctor screenshot | Running UI | implemented | Patient doctor search page exists; screenshot still needed after MySQL is available |
+| 19 | Doctor viewing appointments screenshot | Running UI | implemented | Doctor appointments page exists; screenshot still needed after MySQL is available |
 | 20 | MySQL `SHOW TABLES` output | Local MySQL | planned | Your SQL client output |
 | 21 | Exactly five Patient table records | `database/seed.sql` | implemented | Seed script contains 5 patient rows; `SELECT` not run |
 | 22 | Stored procedure 1 output | `GetDailyAppointmentReportByDoctor` | implemented | Procedure SQL written; `CALL` not run |
@@ -35,12 +35,38 @@ The numbered items below follow the evidence list you provided. Map them to the 
 
 ## Mapping requested for Questions 2, 3, 4 and 8
 
-| Question | Phase 4 mapping |
+| Question | Phase 5 mapping |
 | --- | --- |
 | 2 User stories | Still planned in `docs/user-stories.md`. |
 | 3 MySQL schema | `database/schema.sql` |
 | 4 `Doctor.java` | `src/main/java/com/smartclinic/entity/Doctor.java` |
 | 8 `PrescriptionController.java` | `src/main/java/com/smartclinic/controller/PrescriptionController.java` |
+
+## Phase 5 requirements
+
+| Requirement | Status | Notes |
+| --- | --- | --- |
+| Login and registration pages | implemented | Public `/login` and `/register` call the existing auth APIs |
+| Role dashboards and shared layout | implemented | Admin, doctor, and patient portals with sidebar, header, and logout |
+| Admin doctor/patient/appointment pages | implemented | Includes add/edit doctor and appointment status updates |
+| Doctor appointments, patients, prescriptions | implemented | Doctors can update status and create prescriptions |
+| Patient search, booking, cancel, prescriptions | implemented | Booking uses doctor availability and recurring times |
+| JWT stored for page and API calls | implemented | `sessionStorage` plus `clinic_token` cookie; APIs still receive Bearer headers |
+| Role-protected pages | implemented | Unauthenticated portal pages redirect to `/login` |
+| Phase 5 tests | verified | `.\mvnw.cmd test` → `Tests run: 41, Failures: 0, Errors: 0, Skipped: 0` |
+| Browser walkthrough | planned | App did not start here: `JWT_SECRET` was unset and MySQL is not installed |
+| Live MySQL/MongoDB run | planned | Databases are not installed on this machine |
+
+## Phase 5 verification
+
+| Check | Result |
+| --- | --- |
+| Maven compile | Succeeded as part of `.\mvnw.cmd test` |
+| Unit, repository, API, and page tests | `Tests run: 41, Failures: 0, Errors: 0, Skipped: 0` |
+| Template rendering | Public and authenticated portal pages returned the expected Thymeleaf views in MockMvc |
+| Browser UI | Not performed; the application did not start without `JWT_SECRET` and MySQL |
+| MySQL | Not executed |
+| MongoDB audit persistence | Not executed |
 
 ## Phase 4 requirements
 

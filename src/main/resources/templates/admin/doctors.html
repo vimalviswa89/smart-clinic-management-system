@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/shell :: head('Doctors')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments/shell :: sidebar('admin')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments/shell :: topbar}"></header>
+        <section class="content">
+            <div class="page-head">
+                <div>
+                    <h1>Doctors</h1>
+                    <p class="muted">Create and update clinic doctors.</p>
+                </div>
+                <a class="btn" href="/admin/doctors/new">Add doctor</a>
+            </div>
+            <div class="panel">
+                <table>
+                    <thead><tr><th>Name</th><th>Speciality</th><th>Phone</th><th>Status</th><th></th></tr></thead>
+                    <tbody id="doctor-table"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
+<script src="/js/admin.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => loadAdminDoctors());</script>
+</body>
+</html>
