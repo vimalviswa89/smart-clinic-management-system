@@ -106,8 +106,17 @@ CREATE TABLE appointments (
     reason VARCHAR(255) NULL,
     created_at TIMESTAMP(6) NOT NULL,
     updated_at TIMESTAMP(6) NOT NULL,
+    -- NULL when cancelled so the slot can be reused. Unique among active rows.
+    -- Hibernate does not map this column; ddl-auto=validate ignores extra DB columns.
+    active_slot_key VARCHAR(80)
+        GENERATED ALWAYS AS (
+            CASE
+                WHEN status = 'CANCELLED' THEN NULL
+                ELSE CONCAT(doctor_id, '#', DATE_FORMAT(appointment_time, '%Y-%m-%d %H:%i:%s.%f'))
+            END
+        ) STORED,
     PRIMARY KEY (id),
-    CONSTRAINT uk_doctor_appointment_time UNIQUE (doctor_id, appointment_time),
+    CONSTRAINT uk_active_doctor_appointment_slot UNIQUE (active_slot_key),
     CONSTRAINT fk_appointments_doctor FOREIGN KEY (doctor_id) REFERENCES doctors (id),
     CONSTRAINT fk_appointments_patient FOREIGN KEY (patient_id) REFERENCES patients (id),
     CONSTRAINT chk_appointments_status CHECK (status IN ('SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW'))

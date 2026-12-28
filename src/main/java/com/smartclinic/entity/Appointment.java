@@ -13,22 +13,21 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
-import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
 
+/**
+ * Historical rows must remain persistable so status and prescription updates
+ * can succeed after the visit date. Future-date checks belong on the Phase 4
+ * booking request DTO, not on this entity.
+ * Active-slot uniqueness is enforced in MySQL by the generated
+ * {@code active_slot_key} column, which is not mapped here.
+ */
 @Entity
-@Table(
-        name = "appointments",
-        uniqueConstraints = @UniqueConstraint(
-                name = "uk_doctor_appointment_time",
-                columnNames = {"doctor_id", "appointment_time"}
-        )
-)
+@Table(name = "appointments")
 public class Appointment {
 
     @Id
@@ -46,7 +45,6 @@ public class Appointment {
     private Patient patient;
 
     @NotNull
-    @Future
     @Column(name = "appointment_time", nullable = false)
     private LocalDateTime appointmentTime;
 

@@ -16,6 +16,11 @@ import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
 
+/**
+ * Phase 4 service rule: {@code doctor} and {@code patient} must match the
+ * linked appointment's doctor and patient. That check is not enforced by
+ * extra JPA cascades or bidirectional mappings.
+ */
 @Entity
 @Table(name = "prescriptions")
 public class Prescription {

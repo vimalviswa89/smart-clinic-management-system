@@ -7,6 +7,7 @@ import com.smartclinic.entity.Patient;
 import com.smartclinic.entity.Role;
 import com.smartclinic.entity.Speciality;
 import com.smartclinic.entity.User;
+import com.smartclinic.util.AppointmentRules;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +19,7 @@ import java.time.LocalTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DataJpaTest
@@ -35,6 +37,8 @@ class AppointmentRepositoryTest {
     private AppointmentRepository appointmentRepository;
 
     private Doctor doctor;
+    private Patient patient;
+    private Appointment appointment;
     private LocalDateTime slot;
 
     @BeforeEach
@@ -54,7 +58,7 @@ class AppointmentRepositoryTest {
         doctor.setSpeciality(speciality);
         doctorRepository.save(doctor);
 
-        Patient patient = new Patient();
+        patient = new Patient();
         patient.setUser(patientUser);
         patient.setName("Meera Kapoor");
         patient.setEmail(patientUser.getEmail());
@@ -64,7 +68,7 @@ class AppointmentRepositoryTest {
 
         slot = LocalDateTime.now().plusDays(3).withHour(9).withMinute(0).withSecond(0).withNano(0);
 
-        Appointment appointment = new Appointment();
+        appointment = new Appointment();
         appointment.setDoctor(doctor);
         appointment.setPatient(patient);
         appointment.setAppointmentTime(slot);
@@ -94,6 +98,53 @@ class AppointmentRepositoryTest {
     @Test
     void conflictCheckDetectsExistingSlot() {
         assertTrue(appointmentRepository.existsActiveConflict(doctor.getId(), slot));
+    }
+
+    @Test
+    void cancelledSlotCanBeBookedAgain() {
+        appointment.setStatus(AppointmentStatus.CANCELLED);
+        appointmentRepository.save(appointment);
+
+        assertFalse(appointmentRepository.existsActiveConflict(doctor.getId(), slot));
+
+        Appointment replacement = new Appointment();
+        replacement.setDoctor(doctor);
+        replacement.setPatient(patient);
+        replacement.setAppointmentTime(slot);
+        replacement.setStatus(AppointmentStatus.SCHEDULED);
+        replacement.setReason("Rebooked after cancellation");
+        appointmentRepository.save(replacement);
+
+        assertTrue(appointmentRepository.existsActiveConflict(doctor.getId(), slot));
+        assertEquals(2, appointmentRepository.findByDoctorIdOrderByAppointmentTimeAsc(doctor.getId()).size());
+    }
+
+    @Test
+    void overlapQueryTreatsBackToBackSlotsAsFree() {
+        List<Appointment> overlapping = appointmentRepository.findActiveOverlapping(
+                doctor.getId(),
+                AppointmentRules.overlapWindowStart(slot.plusMinutes(30)),
+                AppointmentRules.overlapWindowEnd(slot.plusMinutes(30))
+        );
+        assertTrue(overlapping.isEmpty());
+    }
+
+    @Test
+    void overlapQueryDetectsPartialOverlap() {
+        List<Appointment> overlapping = appointmentRepository.findActiveOverlapping(
+                doctor.getId(),
+                AppointmentRules.overlapWindowStart(slot.plusMinutes(15)),
+                AppointmentRules.overlapWindowEnd(slot.plusMinutes(15))
+        );
+        assertEquals(1, overlapping.size());
+    }
+
+    @Test
+    void historicalAppointmentCanBeUpdated() {
+        appointment.setAppointmentTime(LocalDateTime.now().minusDays(2));
+        appointment.setStatus(AppointmentStatus.COMPLETED);
+        Appointment saved = appointmentRepository.save(appointment);
+        assertEquals(AppointmentStatus.COMPLETED, saved.getStatus());
     }
 
     private User user(String email, Role role) {

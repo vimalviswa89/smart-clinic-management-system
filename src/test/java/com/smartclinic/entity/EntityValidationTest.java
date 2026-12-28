@@ -39,9 +39,17 @@ class EntityValidationTest {
     }
 
     @Test
-    void appointmentTimeMustBeInTheFuture() {
+    void historicalAppointmentTimeIsValidOnTheEntity() {
         Appointment appointment = new Appointment();
         appointment.setAppointmentTime(LocalDateTime.now().minusDays(1));
+        appointment.setStatus(AppointmentStatus.COMPLETED);
+        Set<ConstraintViolation<Appointment>> violations = validator.validate(appointment);
+        assertTrue(violations.stream().noneMatch(v -> v.getPropertyPath().toString().equals("appointmentTime")));
+    }
+
+    @Test
+    void appointmentTimeIsStillRequired() {
+        Appointment appointment = new Appointment();
         appointment.setStatus(AppointmentStatus.SCHEDULED);
         Set<ConstraintViolation<Appointment>> violations = validator.validate(appointment);
         assertTrue(violations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("appointmentTime")));
