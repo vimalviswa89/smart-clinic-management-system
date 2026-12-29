@@ -6,7 +6,7 @@ The numbered items below follow the evidence list you provided. Map them to the 
 
 | # | Requirement | Project location | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | Public GitHub links to source files | https://github.com/vimalviswa89/smart-clinic-management-system | implemented | Repo is public; Phase 6 files are local until a later commit/push |
+| 1 | Public GitHub links to source files | https://github.com/vimalviswa89/smart-clinic-management-system | implemented | https://github.com/vimalviswa89/smart-clinic-management-system ; Phase 7 files are local until a later commit/push |
 | 2 | User stories | `docs/user-stories.md` | planned | File + your review |
 | 3 | MySQL database schema | `database/schema.sql` | implemented | SQL file written; `SHOW TABLES` not run because MySQL is not installed |
 | 4 | `Doctor.java` | `src/main/java/com/smartclinic/entity/Doctor.java` | implemented | Source present; GitHub file link available after push |
@@ -124,3 +124,36 @@ The numbered items below follow the evidence list you provided. Map them to the 
 | Maven package | `.\mvnw.cmd package` → `BUILD SUCCESS`; JAR `target/smart-clinic-0.0.1-SNAPSHOT.jar` |
 | Docker | Not installed; Dockerfile and Compose were inspected only |
 | GitHub Actions | Not run |
+
+## Coursera evidence still required
+
+Capture these yourself after MySQL, MongoDB, and the application are running. Do not use invented output.
+
+| Evidence | Where to get it | Status |
+| --- | --- | --- |
+| GitHub source repository link | https://github.com/vimalviswa89/smart-clinic-management-system | implemented |
+| Dockerfile | `Dockerfile` | implemented |
+| GitHub Actions workflow | `.github/workflows/ci.yml` | implemented |
+| MySQL table list | `SHOW TABLES;` in `database/evidence-queries.sql` | planned |
+| Exactly five patient records | `SELECT` in `database/evidence-queries.sql` | planned |
+| Daily appointment report output | `CALL GetDailyAppointmentReportByDoctor('2026-06-15');` | planned |
+| Monthly most-patients output | `CALL GetDoctorWithMostPatientsByMonth(6, 2026);` | planned |
+| Yearly most-patients output | `CALL GetDoctorWithMostPatientsByYear(2026);` | planned |
+| Admin login screenshot | `/login` then admin dashboard | planned |
+| Doctor login screenshot | `/login` then doctor dashboard | planned |
+| Patient login screenshot | `/login` then patient dashboard | planned |
+| Working application screenshots | Admin add doctor, patient doctor search, doctor appointments | planned |
+| API cURL requests and actual responses | Login and at least two protected endpoints | planned |
+| MongoDB audit document | `db.audit_logs.find()` after login | planned |
+
+## Phase 7 verification
+
+| Check | Result |
+| --- | --- |
+| SQL scripts inspected | `schema.sql`, `seed.sql`, `stored-procedures.sql` |
+| Seed patient rows in script | 5 `INSERT` patient rows |
+| Stored procedures in script | 3 procedures; month/year reports use `COUNT(DISTINCT patient_id)` |
+| MySQL execution | Not run; `mysql` is not installed |
+| MongoDB execution | Not run; `mongosh` is not installed |
+| Setup guide | `docs/database-setup.md` |
+| Evidence query file | `database/evidence-queries.sql` |

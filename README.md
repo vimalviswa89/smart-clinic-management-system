@@ -81,7 +81,7 @@ Demo accounts from `database/seed.sql` use the password `Password123!`:
 
 ## Database setup
 
-After MySQL is installed locally:
+Full Windows instructions are in `docs/database-setup.md`. After MySQL is installed locally:
 
 ```sql
 SOURCE database/schema.sql;
@@ -89,7 +89,7 @@ SOURCE database/seed.sql;
 SOURCE database/stored-procedures.sql;
 ```
 
-`seed.sql` inserts exactly five patients.
+Then run `database/evidence-queries.sql` and keep the real output. `seed.sql` inserts exactly five patients. These scripts have not been executed in the current environment because MySQL is not installed.
 
 When Docker Compose starts MySQL for the first time, it mounts those same scripts into `/docker-entrypoint-initdb.d`. They run only on an empty MySQL volume.
 

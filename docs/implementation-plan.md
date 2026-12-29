@@ -24,7 +24,7 @@ This plan is incremental. Each phase is complete only after a real compile or te
 4. Services, DTOs, controllers, JWT security — compile and H2 API tests succeeded; MySQL/MongoDB not executed
 5. Thymeleaf portals and dashboards — compile, H2 API tests, and MockMvc page rendering succeeded; browser walkthrough and MySQL/MongoDB not executed
 6. Docker and GitHub Actions — configs written; Docker is not installed, so containers were not started
-7. Remaining documentation, stored-procedure evidence, and assignment review
+7. Database setup and Coursera evidence preparation — scripts inspected; MySQL/MongoDB not executed because they are not installed
 
 ## Manual actions required from you
 
@@ -38,7 +38,7 @@ This plan is incremental. Each phase is complete only after a real compile or te
 ## What cannot be tested yet
 
 - Application startup against MySQL/MongoDB
-- Executing `schema.sql`, `seed.sql`, and stored procedures on MySQL
+- Executing `schema.sql`, `seed.sql`, `stored-procedures.sql`, and `database/evidence-queries.sql` on MySQL
 - Browser walkthrough of the Thymeleaf portals against a live MySQL deployment
 - Login, booking, and prescriptions against a live MySQL/MongoDB deployment
 - Reports
